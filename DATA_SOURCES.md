@@ -15,7 +15,8 @@ TransitPulse code is Apache-2.0 licensed. Source data is governed by its publish
 
 - URL: https://rrgtfsfeeds.s3.amazonaws.com/gtfs_supplemented.zip
 - MTA states that it is updated hourly and covers most, but not all, service changes for the next seven days.
-- Downloads will use conditional requests and content hashes. Archives must pass path and required-file validation before activation.
+- Downloads use conditional requests, bounded retries and size limits, and SHA-256 content versions. Archives are restricted to root-level files and must pass safe-name, duplicate-member, expansion-size, and required-file validation before atomic activation.
+- The required root members are `agency.txt`, `calendar.txt`, `routes.txt`, `stops.txt`, `trips.txt`, and `stop_times.txt`. Downloaded archives and activated schedules remain under ignored `data/` paths.
 
 ## MTA subway service alerts
 

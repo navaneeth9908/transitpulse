@@ -12,6 +12,8 @@ The first vertical slice decodes a synthetic GTFS-Realtime snapshot and summariz
 
 Day 2 adds a single-node Apache Kafka KRaft broker and PostgreSQL database for local development. Both images are pinned by version and digest, persist to named volumes, expose only loopback ports, and report health through Compose. See the [Windows local infrastructure guide](docs/local-infrastructure.md).
 
+Day 3 adds a content-addressed loader for the official MTA supplemented static GTFS archive. It uses conditional HTTP retrieval, bounded timeout/retry/download and expansion limits, validates required files and safe ZIP paths, records immutable provenance manifests, and atomically switches the active schedule. See the [static GTFS loader guide](docs/static-gtfs-loader.md).
+
 ## Development
 
 Requirements: Python 3.11+ and `uv`. Running the local infrastructure also requires a Compose-compatible Linux container runtime.
@@ -24,7 +26,7 @@ uv run --group dev ruff check .
 uv run --group dev mypy
 ```
 
-Live feed access, immutable capture, Kafka topic contracts, PostgreSQL persistence, dbt, replay, API serving, and observability are delivered as later milestones documented in [`ROADMAP.md`](ROADMAP.md).
+Live GTFS-Realtime access, immutable realtime capture, Kafka topic contracts, PostgreSQL persistence, dbt, replay, API serving, and observability are delivered as later milestones documented in [`ROADMAP.md`](ROADMAP.md).
 
 ## Data terms
 

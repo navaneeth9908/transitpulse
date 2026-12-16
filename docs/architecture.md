@@ -3,13 +3,15 @@
 ## Current baseline
 
 ```text
+MTA supplemented GTFS -> bounded conditional loader -> content version + active manifest
+
 synthetic GTFS-RT bytes -> validated protobuf decoder -> deterministic summary
 
 future producers/consumers -> Kafka 4.1.2 KRaft -> future stream processing
 future application state  -> PostgreSQL 17.12 -> future marts and API
 ```
 
-The baseline proves package installation and source-snapshot decoding without requiring network access. A Compose-compatible local substrate now provides one combined-mode KRaft broker and PostgreSQL. Both services use named volumes, digest-pinned images, loopback-only host ports, and executable health checks. No live MTA data is loaded yet.
+The baseline proves package installation and source-snapshot decoding without requiring network access. A Compose-compatible local substrate provides one combined-mode KRaft broker and PostgreSQL. Both services use named volumes, digest-pinned images, loopback-only host ports, and executable health checks. The static schedule loader preserves the official archive, hash, retrieval metadata, validated members, and extracted version before atomically replacing `active.json`; no source data is tracked in Git.
 
 ## Target two-week architecture
 

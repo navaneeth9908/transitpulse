@@ -4,7 +4,7 @@ The MVP is limited to the MTA A/C/E feed group. Every milestone must preserve im
 
 - [x] Day 1 — Scaffold package contracts and decode synthetic GTFS-Realtime snapshots.
 - [x] Day 2 — Add pinned local Kafka KRaft and PostgreSQL infrastructure with health checks.
-- [ ] Day 3 — Ingest and version the supplemented static GTFS schedule safely.
+- [x] Day 3 — Ingest and version the supplemented static GTFS schedule safely.
 - [ ] Day 4 — Decode live A/C/E trip updates and vehicle positions with feed-time checks.
 - [ ] Day 5 — Publish deterministic event keys and explicit Kafka topic contracts.
 - [ ] Day 6 — Archive compressed immutable payloads and replay manifests.
