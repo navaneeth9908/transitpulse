@@ -10,6 +10,7 @@ import os
 import shutil
 import stat
 import struct
+import sys
 import tempfile
 import time
 from collections.abc import Callable, Iterator, Mapping
@@ -230,7 +231,7 @@ def _same_file(first: os.stat_result, second: os.stat_result) -> bool:
 
 
 def _open_nofollow_fd(path: Path, flags: int, mode: int = 0o600) -> int:
-    if os.name != "nt":
+    if sys.platform != "win32":
         safe_flags = flags
         safe_flags |= getattr(os, "O_CLOEXEC", 0)
         safe_flags |= getattr(os, "O_NOFOLLOW", 0)
@@ -668,29 +669,29 @@ def _remaining_time(monotonic: Monotonic, deadline: float) -> float:
 
 def _try_platform_lock(lock_file: BinaryIO) -> None:
     lock_file.seek(0)
-    if os.name == "nt":
+    if sys.platform == "win32":
         import msvcrt
 
         msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)
     else:
         import fcntl
 
-        fcntl.flock(  # type: ignore[attr-defined]
+        fcntl.flock(
             lock_file.fileno(),
-            fcntl.LOCK_EX | fcntl.LOCK_NB,  # type: ignore[attr-defined]
+            fcntl.LOCK_EX | fcntl.LOCK_NB,
         )
 
 
 def _release_platform_lock(lock_file: BinaryIO) -> None:
     lock_file.seek(0)
-    if os.name == "nt":
+    if sys.platform == "win32":
         import msvcrt
 
         msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
     else:
         import fcntl
 
-        fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)  # type: ignore[attr-defined]
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
 
 
 @contextmanager
