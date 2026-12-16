@@ -237,54 +237,54 @@ def _open_nofollow_fd(path: Path, flags: int, mode: int = 0o600) -> int:
         safe_flags |= getattr(os, "O_NOFOLLOW", 0)
         safe_flags |= getattr(os, "O_NONBLOCK", 0)
         return os.open(path, safe_flags, mode)
+    else:  # pragma: no cover - exercised by the Windows CI matrix job
+        import ctypes
+        import msvcrt
+        from ctypes import wintypes
 
-    import ctypes
-    import msvcrt
-    from ctypes import wintypes
-
-    generic_read = 0x80000000
-    generic_write = 0x40000000
-    file_share_all = 0x00000007
-    open_existing = 3
-    open_always = 4
-    file_attribute_normal = 0x00000080
-    file_flag_open_reparse_point = 0x00200000
-    desired_access = generic_read
-    if flags & (os.O_WRONLY | os.O_RDWR):
-        desired_access |= generic_write
-    creation = open_always if flags & os.O_CREAT else open_existing
-    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-    create_file = kernel32.CreateFileW
-    create_file.argtypes = (
-        wintypes.LPCWSTR,
-        wintypes.DWORD,
-        wintypes.DWORD,
-        wintypes.LPVOID,
-        wintypes.DWORD,
-        wintypes.DWORD,
-        wintypes.HANDLE,
-    )
-    create_file.restype = wintypes.HANDLE
-    handle = create_file(
-        str(path),
-        desired_access,
-        file_share_all,
-        None,
-        creation,
-        file_attribute_normal | file_flag_open_reparse_point,
-        None,
-    )
-    invalid_handle = wintypes.HANDLE(-1).value
-    if handle == invalid_handle:
-        error = ctypes.get_last_error()
-        raise OSError(error, os.strerror(error), str(path))
-    fd_flags = flags & (os.O_RDONLY | os.O_WRONLY | os.O_RDWR | getattr(os, "O_APPEND", 0))
-    fd_flags |= getattr(os, "O_BINARY", 0)
-    try:
-        return msvcrt.open_osfhandle(handle, fd_flags)
-    except BaseException:
-        kernel32.CloseHandle(handle)
-        raise
+        generic_read = 0x80000000
+        generic_write = 0x40000000
+        file_share_all = 0x00000007
+        open_existing = 3
+        open_always = 4
+        file_attribute_normal = 0x00000080
+        file_flag_open_reparse_point = 0x00200000
+        desired_access = generic_read
+        if flags & (os.O_WRONLY | os.O_RDWR):
+            desired_access |= generic_write
+        creation = open_always if flags & os.O_CREAT else open_existing
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        create_file = kernel32.CreateFileW
+        create_file.argtypes = (
+            wintypes.LPCWSTR,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            wintypes.LPVOID,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            wintypes.HANDLE,
+        )
+        create_file.restype = wintypes.HANDLE
+        handle = create_file(
+            str(path),
+            desired_access,
+            file_share_all,
+            None,
+            creation,
+            file_attribute_normal | file_flag_open_reparse_point,
+            None,
+        )
+        invalid_handle = wintypes.HANDLE(-1).value
+        if handle == invalid_handle:
+            error = ctypes.get_last_error()
+            raise OSError(error, os.strerror(error), str(path))
+        fd_flags = flags & (os.O_RDONLY | os.O_WRONLY | os.O_RDWR | getattr(os, "O_APPEND", 0))
+        fd_flags |= getattr(os, "O_BINARY", 0)
+        try:
+            return msvcrt.open_osfhandle(handle, fd_flags)
+        except BaseException:
+            kernel32.CloseHandle(handle)
+            raise
 
 
 @contextmanager
@@ -669,7 +669,7 @@ def _remaining_time(monotonic: Monotonic, deadline: float) -> float:
 
 def _try_platform_lock(lock_file: BinaryIO) -> None:
     lock_file.seek(0)
-    if sys.platform == "win32":
+    if sys.platform == "win32":  # pragma: no cover - exercised by Windows CI
         import msvcrt
 
         msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)
@@ -684,7 +684,7 @@ def _try_platform_lock(lock_file: BinaryIO) -> None:
 
 def _release_platform_lock(lock_file: BinaryIO) -> None:
     lock_file.seek(0)
-    if sys.platform == "win32":
+    if sys.platform == "win32":  # pragma: no cover - exercised by Windows CI
         import msvcrt
 
         msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
