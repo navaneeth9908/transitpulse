@@ -7,6 +7,7 @@ TransitPulse code is Apache-2.0 licensed. Source data is governed by its publish
 - Developer resources: https://www.mta.info/developers
 - Feed catalog: https://api.mta.info/
 - Feed identifier: `nyct/gtfs-ace`
+- Feed URL: https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace
 - Format: GTFS-Realtime Protocol Buffers with MTA extensions
 - Authentication: none observed for subway feeds; no public quota is stated
 - Intended polling interval: 30 seconds, with bounded retries and exponential backoff

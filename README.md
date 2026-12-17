@@ -14,6 +14,8 @@ Day 2 adds a single-node Apache Kafka KRaft broker and PostgreSQL database for l
 
 Day 3 adds a content-addressed loader for the official MTA supplemented static GTFS archive. It uses conditional HTTP retrieval, bounded timeout/retry/download and expansion limits, validates required files and safe ZIP paths, records immutable provenance manifests, and atomically switches the active schedule. See the [static GTFS loader guide](docs/static-gtfs-loader.md).
 
+Day 4 decodes A/C/E trip updates and vehicle positions while preserving source identifiers, stop predictions, and optional timestamps. It rejects missing or implausibly future feed timestamps and exposes the MTA one-minute freshness threshold without discarding stale observations. See the [realtime decoder guide](docs/realtime-decoder.md).
+
 ## Development
 
 Requirements: Python 3.11+ and `uv`. Running the local infrastructure also requires a Compose-compatible Linux container runtime.
@@ -26,7 +28,7 @@ uv run --group dev ruff check .
 uv run --group dev mypy
 ```
 
-Live GTFS-Realtime access, immutable realtime capture, Kafka topic contracts, PostgreSQL persistence, dbt, replay, API serving, and observability are delivered as later milestones documented in [`ROADMAP.md`](ROADMAP.md).
+Immutable realtime capture, Kafka topic contracts, PostgreSQL persistence, dbt, replay, API serving, and observability are delivered as later milestones documented in [`ROADMAP.md`](ROADMAP.md).
 
 ## Data terms
 
